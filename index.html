@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="무르무르 세계의 악마들과 보내는 평범한 하루. 세로로 스크롤해서 읽는 만화.">
+<meta property="og:title" content="무르무르 일상 만화">
+<meta property="og:description" content="무르무르 세계의 악마들과 보내는 평범한 하루. 세로로 스크롤해서 읽는 만화.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://supersurge091015-lang.github.io/murmur-comic/">
+<meta property="og:image" content="https://supersurge091015-lang.github.io/murmur-comic/ep/og.jpg">
+<meta name="twitter:card" content="summary">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>무르무르 일상 만화</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: webtoon reader. Library list → single vertical strip, sticky thin bar, episode nav at the end. */
+:root {
+  --bg: #f6f5f8;
+  --paper: #ffffff;
+  --ink: #26212e;
+  --muted: #6e6779;
+  --line: #e3e0e9;
+  --accent: #7b3f8c;
+  --accent-soft: #efe5f2;
+  --display: "Jua", "Noto Sans KR", system-ui, sans-serif;
+  /* 말풍선 색: 만화 이미지 속 색과 똑같이 (테마와 무관) */
+  --b-you: #ffffff; --b-niya: #f3e6f8; --b-kera: #e2eaf6; --b-alea: #fff1cc; --b-fide: #e4f2de; --b-velo: #e8e8ea; --b-mero: #fce2e9; --b-salu: #dae9f5;
+  --b-ink: #4a2c1a; --b-line: #28201a;
+  --body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17141c; --paper: #211d28; --ink: #ece8f2; --muted: #a39cae;
+    --line: #342e3d; --accent: #c99ad6; --accent-soft: #2e2436; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17141c; --paper: #211d28; --ink: #ece8f2; --muted: #a39cae;
+  --line: #342e3d; --accent: #c99ad6; --accent-soft: #2e2436; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- library ---------- */
+.hero { padding-block: 40px 24px; display: grid; gap: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; color: var(--muted); font-weight: 500; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 8vw, 52px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.hero p { margin: 0; color: var(--muted); max-width: 52ch; }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.list { display: grid; gap: 14px; padding-block: 8px 56px; }
+.ep { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-decoration: none; transition: border-color .15s, transform .15s; }
+.ep:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ep img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; background: #fff; display: block; }
+.ep .meta { min-width: 0; display: grid; gap: 4px; }
+.ep .no { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+.ep h2 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; margin: 0; }
+.ep .cast { font-size: 13px; color: var(--muted); }
+.ep .tag { justify-self: start; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+@media (max-width: 420px) {
+  .ep { grid-template-columns: 92px 1fr; gap: 12px; }
+  .ep img { width: 92px; height: 92px; }
+  .ep h2 { font-size: 19px; }
+}
+
+/* ---------- reader ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); transition: transform .2s; }
+.bar.hide { transform: translateY(-110%); }
+.bar .wrap { display: flex; align-items: center; gap: 10px; height: 52px; }
+.bar .t { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--display); font-size: 18px; }
+.bar .t small { font-family: var(--body); font-size: 12px; color: var(--muted); margin-right: 8px; }
+.iconbtn { flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; height: 34px; padding: 0 14px; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; }
+.iconbtn:hover { border-color: var(--accent); }
+
+.strip { max-width: 720px; margin: 0 auto; background: #fff; line-height: 0; }
+.strip img { display: block; width: 100%; height: auto; }
+
+.end { padding-block: 36px 64px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.end .fin { font-family: var(--display); font-size: 22px; }
+.navrow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.navbtn { border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 10px 16px; cursor: pointer; text-decoration: none; display: grid; gap: 2px; min-width: 140px; }
+.navbtn span { font-size: 12px; color: var(--muted); }
+.navbtn b { font-family: var(--display); font-weight: 400; font-size: 16px; }
+.navbtn:hover { border-color: var(--accent); }
+.navbtn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 20; }
+/* ---------- how to read ---------- */
+.guide { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 12px; margin-bottom: 8px; }
+.guide summary { cursor: pointer; font-family: var(--display); font-size: 20px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: "펼치기"; font-family: var(--body); font-size: 12px; color: var(--muted); }
+.guide[open] summary::after { content: "접기"; }
+.guide[open] summary { margin-bottom: 10px; }
+.guide ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 62ch; }
+.guide li::marker { color: var(--accent); font-weight: 700; }
+.guide b { font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1; padding: 7px 12px; border: 1.5px solid var(--b-line); border-radius: 999px; color: var(--b-ink); font-family: var(--display); }
+.chip.you { border-radius: 8px; }
+.legend { max-width: 720px; margin: 0 auto; padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.legend .chips { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ep, .bar { transition: none; } }
+</style>
+
+</head>
+<body>
+<div id="library">
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">MURMUR · DAILY COMIC</div>
+      <h1>무르무르 일상 만화</h1>
+      <p>무르무르 세계의 악마들과 보내는 평범한 하루. 위에서 아래로 스크롤해서 읽는 세로 만화예요.</p>
+      <div class="count" id="count"></div>
+    </header>
+    <details class="guide" id="guide" open>
+      <summary>만화 보는 법</summary>
+      <ol>
+        <li><b>이 만화의 '당신'은 지금 읽고 있는 당신이에요.</b> 악마들이 화면 쪽을 보며 "너", "당신"이라고 말을 걸면, 당신에게 하는 말이에요. 당신은 그림에 나오지 않고 늘 화면 앞자리에 있어요.</li>
+        <li><b>말풍선 색으로 누가 말하는지 알 수 있어요.</b> 캐릭터마다 아주 연한 색이 정해져 있고, 당신의 말은 꼬리 없는 흰 네모 칸이에요.
+          <div class="chips" id="chips-all"></div>
+        </li>
+        <li><b>구름 모양 말풍선은 속마음</b>이에요. 소리 내서 한 말은 아니에요.</li>
+        <li>위에서 아래로 스크롤하며 읽고, 다 읽으면 맨 아래에서 다음 화로 넘어갈 수 있어요.</li>
+      </ol>
+    </details>
+    <nav class="list" id="list" aria-label="회차 목록"></nav>
+  </div>
+</div>
+
+<div id="reader" hidden>
+  <div class="bar" id="bar">
+    <div class="wrap">
+      <a class="iconbtn" href="#home" aria-label="목록으로">← 목록</a>
+      <div class="t" id="rtitle"></div>
+      <button class="iconbtn" id="share" type="button">링크 복사</button>
+    </div>
+  </div>
+  <div class="wrap"><div class="legend" id="legend"></div></div>
+  <main class="strip" id="strip"></main>
+  <div class="wrap end">
+    <div class="fin">끝까지 읽어 주셔서 고마워요</div>
+    <div class="navrow">
+      <a class="navbtn" id="prev"><span>이전 화</span><b></b></a>
+      <a class="navbtn" id="next"><span>다음 화</span><b></b></a>
+    </div>
+    <a class="iconbtn" href="#home">전체 목록 보기</a>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+// 새 회차 추가: 이미지를 ep/ 폴더에 올리고 여기에 한 줄 추가하면 됩니다. (오래된 화 → 최신 화 순서)
+// 말풍선 색: 새 캐릭터가 나오면 CSS --b-* 와 여기 SPEAKERS 에 추가 (만화 빌드 lib.py 의 TINT 와 같은 색)
+const SPEAKERS = {
+  "당신": { v: "--b-you", you: true },
+  "니야니야": { v: "--b-niya" }, "케라케라": { v: "--b-kera" }, "알레아": { v: "--b-alea" },
+  "피데피데": { v: "--b-fide" }, "벨로벨로": { v: "--b-velo" },
+  "메로메로": { v: "--b-mero" }, "살루살루": { v: "--b-salu" },
+};
+const EPISODES = [
+  { id: "ep1", no: 1, title: "술래는 판을 지킨다", cast: "니야니야 · 케라케라 · 알레아", speakers: ["니야니야", "케라케라", "알레아", "당신"], cuts: 13, pages: 7, date: "2026-12-01" },
+  { id: "ep2", no: 2, title: "잊지 않게 해 드릴게요", cast: "벨로벨로 · 피데피데", speakers: ["피데피데", "벨로벨로"], cuts: 9, pages: 6, date: "2026-12-03" },
+  { id: "ep3", no: 3, title: "바다 냄새", cast: "메로메로 · 살루살루", speakers: ["메로메로", "살루살루"], cuts: 9, pages: 6, date: "2026-12-04" },
+];
+const chip = (n) => `<span class="chip${SPEAKERS[n].you ? " you" : ""}" style="background:var(${SPEAKERS[n].v})">${n}</span>`;
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const latest = EPISODES[EPISODES.length - 1];
+
+$("chips-all").innerHTML = Object.keys(SPEAKERS).map(chip).join("");
+try { if (localStorage.getItem("guide-closed") === "1") $("guide").open = false; } catch (_) {}
+$("guide").addEventListener("toggle", () => { try { localStorage.setItem("guide-closed", $("guide").open ? "0" : "1"); } catch (_) {} });
+$("count").textContent = `총 ${EPISODES.length}화 · 최근 업데이트 ${latest.date.replaceAll("-", ".")}`;
+$("list").innerHTML = [...EPISODES].reverse().map((e) => `
+  <a class="ep" href="#${e.id}">
+    <img src="ep/${e.id}_thumb.webp" alt="" loading="lazy" width="120" height="120">
+    <div class="meta">
+      <div class="no">${e.no}화</div>
+      <h2>${e.title}</h2>
+      <div class="cast">${e.cast} · ${e.cuts}컷</div>
+      ${e === latest ? '<div class="tag">NEW</div>' : ""}
+    </div>
+  </a>`).join("");
+
+function setNav(el, ep) {
+  if (ep) { el.href = "#" + ep.id; el.querySelector("b").textContent = `${ep.no}화 ${ep.title}`; el.removeAttribute("aria-disabled"); }
+  else { el.removeAttribute("href"); el.querySelector("b").textContent = "없음"; el.setAttribute("aria-disabled", "true"); }
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const i = EPISODES.findIndex((e) => e.id === id);
+  if (i < 0) { $("reader").hidden = true; $("library").hidden = false; document.title = "무르무르 일상 만화"; return; }
+  const e = EPISODES[i];
+  $("library").hidden = true; $("reader").hidden = false;
+  $("rtitle").innerHTML = `<small>${e.no}화</small>${e.title}`;
+  document.title = `${e.no}화 ${e.title} · 무르무르 일상 만화`;
+  let html = "";
+  for (let p = 1; p <= e.pages; p++) html += `<img src="ep/${e.id}_${pad(p)}.webp" alt="${e.no}화 ${p}번째 부분" ${p > 2 ? 'loading="lazy"' : ""}>`;
+  $("strip").innerHTML = html;
+  $("legend").innerHTML = `<span>말풍선 색</span><div class="chips">${(e.speakers || []).map(chip).join("")}</div>`;
+  setNav($("prev"), EPISODES[i - 1]);
+  setNav($("next"), EPISODES[i + 1]);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+// 스크롤 내리면 상단 바 숨김, 올리면 다시 보임
+let lastY = 0;
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  $("bar").classList.toggle("hide", y > lastY && y > 120);
+  lastY = y;
+}, { passive: true });
+
+let tt;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 1800); }
+$("share").addEventListener("click", () => {
+  const url = location.href;
+  navigator.clipboard.writeText(url).then(() => toast("링크를 복사했어요"), () => toast("주소창의 링크를 복사해 주세요"));
+});
+</script>
+
+</body>
+</html>
