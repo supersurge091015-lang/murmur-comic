@@ -8,7 +8,7 @@
 <meta property="og:description" content="무르무르 세계의 악마들과 보내는 평범한 하루. 세로로 스크롤해서 읽는 만화.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://supersurge091015-lang.github.io/murmur-comic/">
-<meta property="og:image" content="https://supersurge091015-lang.github.io/murmur-comic/ep/og.jpg">
+<meta property="og:image" content="https://supersurge091015-lang.github.io/murmur-comic/og.jpg">
 <meta name="twitter:card" content="summary">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>무르무르 일상 만화</title>
@@ -182,7 +182,7 @@ $("guide").addEventListener("toggle", () => { try { localStorage.setItem("guide-
 $("count").textContent = `총 ${EPISODES.length}화 · 최근 업데이트 ${latest.date.replaceAll("-", ".")}`;
 $("list").innerHTML = [...EPISODES].reverse().map((e) => `
   <a class="ep" href="#${e.id}">
-    <img src="ep/${e.id}_thumb.webp" alt="" loading="lazy" width="120" height="120">
+    <img src="${e.id}_thumb.webp" alt="" loading="lazy" width="120" height="120">
     <div class="meta">
       <div class="no">${e.no}화</div>
       <h2>${e.title}</h2>
@@ -205,7 +205,7 @@ function route() {
   $("rtitle").innerHTML = `<small>${e.no}화</small>${e.title}`;
   document.title = `${e.no}화 ${e.title} · 무르무르 일상 만화`;
   let html = "";
-  for (let p = 1; p <= e.pages; p++) html += `<img src="ep/${e.id}_${pad(p)}.webp" alt="${e.no}화 ${p}번째 부분" ${p > 2 ? 'loading="lazy"' : ""}>`;
+  for (let p = 1; p <= e.pages; p++) html += `<img src="${e.id}_${pad(p)}.webp" alt="${e.no}화 ${p}번째 부분" ${p > 2 ? 'loading="lazy"' : ""}>`;
   $("strip").innerHTML = html;
   $("legend").innerHTML = `<span>말풍선 색</span><div class="chips">${(e.speakers || []).map(chip).join("")}</div>`;
   setNav($("prev"), EPISODES[i - 1]);
