@@ -26,7 +26,7 @@
   --accent-soft: #efe5f2;
   --display: "Jua", "Noto Sans KR", system-ui, sans-serif;
   /* 말풍선 색: 만화 이미지 속 색과 똑같이 (테마와 무관) */
-  --b-you: #ffffff; --b-niya: #f3e6f8; --b-kera: #e2eaf6; --b-alea: #fff1cc; --b-fide: #e4f2de; --b-velo: #e8e8ea; --b-mero: #fce2e9; --b-salu: #dae9f5; --b-ber: #dcf0ed; --b-masc: #fae4e4; --b-kae: #f6ecd0;
+  --b-you: #ffffff; --b-niya: #f3e6f8; --b-kera: #e2eaf6; --b-alea: #fff1cc; --b-fide: #e4f2de; --b-velo: #e8e8ea; --b-mero: #fce2e9; --b-salu: #dae9f5; --b-ber: #dcf0ed; --b-masc: #fae4e4; --b-kae: #f6ecd0; --b-jiro: #eae5f6; --b-mets: #f4ece6;
   --b-ink: #4a2c1a; --b-line: #28201a;
   --body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
@@ -165,12 +165,14 @@ const SPEAKERS = {
   "피데피데": { v: "--b-fide" }, "벨로벨로": { v: "--b-velo" },
   "메로메로": { v: "--b-mero" }, "살루살루": { v: "--b-salu" },
   "베르베르": { v: "--b-ber" }, "마스코트": { v: "--b-masc" }, "카에카에": { v: "--b-kae" },
+  "지로지로": { v: "--b-jiro" }, "멧츠멧츠": { v: "--b-mets" },
 };
 const EPISODES = [
   { id: "ep1", no: 1, title: "술래는 판을 지킨다", cast: "니야니야 · 케라케라 · 알레아", speakers: ["니야니야", "케라케라", "알레아", "당신"], cuts: 13, pages: 7, date: "2026-12-01" },
   { id: "ep2", no: 2, title: "잊지 않게 해 드릴게요", cast: "벨로벨로 · 피데피데", speakers: ["피데피데", "벨로벨로"], cuts: 9, pages: 6, date: "2026-12-03" },
   { id: "ep3", no: 3, title: "바다 냄새", cast: "메로메로 · 살루살루", speakers: ["메로메로", "살루살루"], cuts: 9, pages: 6, date: "2026-12-04" },
   { id: "ep4", no: 4, title: "십 분만 지켜 줄게", cast: "베르베르 · 카에카에", speakers: ["베르베르", "마스코트", "카에카에"], cuts: 9, pages: 7, date: "2026-12-06" },
+  { id: "ep5", no: 5, title: "…시끄러워", cast: "지로지로 · 멧츠멧츠", speakers: ["지로지로", "멧츠멧츠"], cuts: 9, pages: 7, date: "2026-12-06" },
 ];
 const chip = (n) => `<span class="chip${SPEAKERS[n].you ? " you" : ""}" style="background:var(${SPEAKERS[n].v})">${n}</span>`;
 
