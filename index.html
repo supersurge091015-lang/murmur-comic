@@ -26,7 +26,7 @@
   --accent-soft: #efe5f2;
   --display: "Jua", "Noto Sans KR", system-ui, sans-serif;
   /* 말풍선 색: 만화 이미지 속 색과 똑같이 (테마와 무관) */
-  --b-you: #ffffff; --b-niya: #f3e6f8; --b-kera: #e2eaf6; --b-alea: #fff1cc; --b-fide: #e4f2de; --b-velo: #e8e8ea; --b-mero: #fce2e9; --b-salu: #dae9f5; --b-ber: #dcf0ed; --b-masc: #fae4e4; --b-kae: #f6ecd0; --b-jiro: #eae5f6; --b-mets: #f4ece6; --b-devo: #fce4e8; --b-kalo: #eee8f8; --b-nodo: #deebfa; --b-acedia: #faeaf0;
+  --b-you: #ffffff; --b-niya: #f3e6f8; --b-kera: #e2eaf6; --b-alea: #fff1cc; --b-fide: #e4f2de; --b-velo: #e8e8ea; --b-mero: #fce2e9; --b-salu: #dae9f5; --b-ber: #dcf0ed; --b-masc: #fae4e4; --b-kae: #f6ecd0; --b-jiro: #eae5f6; --b-mets: #f4ece6; --b-devo: #fce4e8; --b-kalo: #eee8f8; --b-nodo: #deebfa; --b-acedia: #faeaf0; --b-soro: #e2f1f4; --b-tokeday: #ffecd6; --b-tokenight: #e6e4f6;
   --b-ink: #4a2c1a; --b-line: #28201a;
   --body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
@@ -168,6 +168,7 @@ const SPEAKERS = {
   "지로지로": { v: "--b-jiro" }, "멧츠멧츠": { v: "--b-mets" },
   "데보데보": { v: "--b-devo" }, "칼로칼로": { v: "--b-kalo" },
   "노도노도": { v: "--b-nodo" }, "아케디아": { v: "--b-acedia" },
+  "소로소로": { v: "--b-soro" }, "토케토케 낮": { v: "--b-tokeday" }, "토케토케 밤": { v: "--b-tokenight" },
 };
 const EPISODES = [
   { id: "ep1", no: 1, title: "술래는 판을 지킨다", cast: "니야니야 · 케라케라 · 알레아", speakers: ["니야니야", "케라케라", "알레아", "당신"], cuts: 13, pages: 7, date: "2026-12-01" },
@@ -177,6 +178,7 @@ const EPISODES = [
   { id: "ep5", no: 5, title: "…시끄러워", cast: "지로지로 · 멧츠멧츠", speakers: ["지로지로", "멧츠멧츠"], cuts: 9, pages: 7, date: "2026-12-06" },
   { id: "ep6", no: 6, title: "다시 채워지는 찻잔", cast: "데보데보 · 칼로칼로", speakers: ["데보데보", "칼로칼로", "당신"], cuts: 11, pages: 8, date: "2026-12-06" },
   { id: "ep7", no: 7, title: "빨래 좀 같이 걷자", cast: "노도노도 · 아케디아", speakers: ["노도노도", "아케디아", "당신"], cuts: 10, pages: 7, date: "2026-12-07" },
+  { id: "ep8", no: 8, title: "같이 켜야 나는 소리", cast: "소로소로 · 토케토케", speakers: ["소로소로", "토케토케 낮", "토케토케 밤", "당신"], cuts: 11, pages: 7, date: "2026-12-07" },
 ];
 const chip = (n) => `<span class="chip${SPEAKERS[n].you ? " you" : ""}" style="background:var(${SPEAKERS[n].v})">${n}</span>`;
 
